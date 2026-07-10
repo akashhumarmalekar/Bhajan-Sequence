@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swami Shreeji — Bhajan List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --maroon: #4A1620;
+    --maroon-dark: #2E0D14;
+    --gold: #D9A441;
+    --gold-light: #F0C572;
+    --ivory: #FBF3E5;
+    --brass: #A85A22;
+    --teal: #1F4E4A;
+  }
+  body.theme-maroon{
+    --maroon: #4A1620; --maroon-dark: #2E0D14; --gold: #D9A441; --gold-light: #F0C572; --ivory: #FBF3E5; --brass: #A85A22; --teal: #1F4E4A;
+  }
+  body.theme-teal{
+    --maroon: #123F3A; --maroon-dark: #0A2B27; --gold: #E0B34A; --gold-light: #F0CF7A; --ivory: #F7F2E2; --brass: #8A6A2A; --teal: #7A2A2A;
+  }
+  body.theme-saffron{
+    --maroon: #C1440E; --maroon-dark: #8A2F09; --gold: #F4C542; --gold-light: #F8D878; --ivory: #FFF8EC; --brass: #A15A1A; --teal: #1F4E4A;
+  }
+  body.theme-royal{
+    --maroon: #3B1657; --maroon-dark: #230D38; --gold: #D4AF37; --gold-light: #E8CD6E; --ivory: #F6F0FA; --brass: #8A6A2A; --teal: #0F5C4F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(217,164,65,0.10) 0, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(217,164,65,0.08) 0, transparent 45%),
+      linear-gradient(180deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    font-family:'Mukta', sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:36px 16px 60px;
+    transition: background 0.3s ease;
+  }
+
+  .page{ width:100%; max-width:640px; }
+
+  .card{
+    background: var(--ivory);
+    border-radius: 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    overflow:hidden;
+    position:relative;
+  }
+
+  .scallop{
+    height:22px;
+    background-image: radial-gradient(circle at 11px -6px, transparent 13px, var(--gold) 14px);
+    background-size: 22px 22px;
+    background-repeat: repeat-x;
+    background-color: var(--maroon);
+  }
+  .scallop.bottom{
+    transform: rotate(180deg);
+  }
+
+  .inner{
+    padding: 30px 32px 26px;
+  }
+
+  .eyebrow{
+    text-align:center;
+    color: var(--teal);
+    font-weight:600;
+    letter-spacing: 2.5px;
+    font-size: 11px;
+    text-transform:uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1.heading{
+    font-family:'Yatra One', cursive;
+    font-weight:400;
+    text-align:center;
+    color: var(--maroon);
+    font-size: 44px;
+    margin: 0 0 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle{
+    text-align:center;
+    color: var(--brass);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-bottom:18px;
+  }
+
+  .divider{
+    width:120px;
+    height:3px;
+    margin: 0 auto 22px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .date-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom: 22px;
+    flex-wrap:wrap;
+  }
+  .date-row label{
+    font-weight:600;
+    color: var(--maroon);
+    font-size:14px;
+  }
+  .date-row input[type="date"]{
+    font-family:'Mukta', sans-serif;
+    font-size:14px;
+    padding:6px 10px;
+    border:1.5px solid var(--gold);
+    border-radius:6px;
+    background:#fff;
+    color:var(--maroon-dark);
+  }
+  .date-text{
+    display:none;
+    text-align:center;
+    color:var(--maroon);
+    font-weight:700;
+    font-size:16px;
+    margin-bottom:22px;
+    letter-spacing:0.5px;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:16px;
+  }
+  thead th{
+    background: var(--maroon);
+    color: var(--gold-light);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.8px;
+    font-weight:600;
+    padding:10px 8px;
+    text-align:left;
+  }
+  thead th.col-idx{ width:38px; text-align:center; }
+
+  tbody td{
+    border-bottom: 1px solid #E4CFA9;
+    padding: 9px 8px;
+    font-size:14.5px;
+    color: var(--maroon-dark);
+    vertical-align:middle;
+  }
+  tbody tr:nth-child(odd){ background: #F5E8D0; }
+  tbody tr.dragging{ opacity:0.45; background:#EAD9B4; }
+  tbody td.idx{
+    text-align:center;
+    font-weight:700;
+    color: var(--brass);
+    position:relative;
+    cursor:grab;
+    touch-action:none;
+  }
+  td.last-cell{ position:relative; }
+  .cell-edit{
+    outline:none;
+    min-width:60px;
+  }
+  .cell-edit:focus{
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--gold);
+    border-radius:3px;
+  }
+  .cell-edit:empty:before{
+    content: attr(data-placeholder);
+    color: #B79E7C;
+    font-style: italic;
+  }
+
+  .corner-btn{
+    position:absolute;
+    width:17px;
+    height:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:11px;
+    font-weight:700;
+    line-height:1;
+    border-radius:50%;
+    cursor:pointer;
+    border:none;
+    z-index:5;
+    box-shadow:0 1px 3px rgba(0,0,0,0.35);
+  }
+  .corner-btn.insert{ background: var(--teal); color:#fff; }
+  .corner-btn.insert.top{ top:-8px; left:-8px; }
+  .corner-btn.insert.bottom{ bottom:-8px; left:-8px; }
+  .corner-btn.remove{ background:#b23b3b; color:#fff; top:-8px; right:-8px; }
+  .corner-btn:active{ transform:scale(0.9); }
+
+  .add-row-wrap{ text-align:center; margin-bottom:4px; }
+  .add-row-btn{
+    border: 1.5px dashed var(--gold);
+    background: transparent;
+    color: var(--maroon);
+    font-weight:600;
+    font-size:13.5px;
+    padding:8px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-family:'Mukta', sans-serif;
+  }
+  .add-row-btn:hover{ background: rgba(217,164,65,0.15); }
+
+  .actions{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:none;
+    border-radius:8px;
+    padding:12px 20px;
+    font-family:'Mukta', sans-serif;
+    font-weight:700;
+    font-size:14.5px;
+    cursor:pointer;
+  }
+  .btn-download{
+    background: var(--maroon);
+    color: var(--gold-light);
+  }
+  .btn-download:hover{ background: var(--maroon-dark); }
+  .btn-whatsapp{
+    background:#25D366;
+    color:#fff;
+  }
+  .btn-whatsapp:hover{ background:#1fb957; }
+
+  .hint{
+    text-align:center;
+    color: rgba(251,243,229,0.6);
+    font-size:12.5px;
+    margin-top:14px;
+    line-height:1.5;
+  }
+
+  .theme-picker{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .theme-picker span{
+    color: rgba(251,243,229,0.75);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.5px;
+  }
+  .swatch{
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    border:2px solid rgba(255,255,255,0.28);
+    cursor:pointer;
+    padding:0;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .swatch:hover{ transform: scale(1.08); }
+  .swatch.active{
+    border-color:#fff;
+    box-shadow:0 0 0 2px rgba(255,255,255,0.35);
+  }
+  .swatch-maroon{ background: linear-gradient(135deg, #4A1620 50%, #D9A441 50%); }
+  .swatch-teal{ background: linear-gradient(135deg, #123F3A 50%, #E0B34A 50%); }
+  .swatch-saffron{ background: linear-gradient(135deg, #C1440E 50%, #F4C542 50%); }
+  .swatch-royal{ background: linear-gradient(135deg, #3B1657 50%, #D4AF37 50%); }
+
+  .suggest-box{
+    position:fixed;
+    background:#fff;
+    border:1.5px solid var(--gold);
+    border-radius:8px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    max-height:180px;
+    overflow-y:auto;
+    z-index:1000;
+    font-family:'Mukta', sans-serif;
+    font-size:14px;
+    display:none;
+  }
+  .suggest-item{
+    padding:8px 12px;
+    cursor:pointer;
+    color: var(--maroon-dark);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .suggest-item:hover{ background: var(--gold-light); }
+
+  @media (max-width:480px){
+    h1.heading{ font-size:34px; }
+    .inner{ padding:22px 16px 20px; }
+    thead th{ font-size:11px; padding:8px 5px; }
+    tbody td{ font-size:13px; padding:8px 5px; }
+  }
+</style>
+</head>
+<body class="theme-maroon">
+
+<div class="page">
+  <div class="theme-picker no-export">
+    <span>Theme</span>
+    <button class="swatch swatch-maroon active" data-theme="theme-maroon" title="Maroon &amp; Gold"></button>
+    <button class="swatch swatch-teal" data-theme="theme-teal" title="Teal &amp; Marigold"></button>
+    <button class="swatch swatch-saffron" data-theme="theme-saffron" title="Saffron &amp; Ivory"></button>
+    <button class="swatch swatch-royal" data-theme="theme-royal" title="Royal Purple &amp; Gold"></button>
+  </div>
+  <div class="card" id="captureCard">
+    <div class="scallop"></div>
+    <div class="inner">
+      <div class="eyebrow">॥ Jai Swaminarayan Das na Das ॥</div>
+      <h1 class="heading">Swami Shreeji</h1>
+      <div class="subtitle">Bhajan Sequence</div>
+      <div class="divider"></div>
+
+      <div class="date-row no-export">
+        <label for="eventDate">Date</label>
+        <input type="date" id="eventDate">
+      </div>
+      <div class="date-text" id="dateText"></div>
+
+      <table id="bhajanTable">
+        <thead>
+          <tr>
+            <th class="col-idx">Sr</th>
+            <th>Bhajan Name</th>
+            <th>Singer</th>
+            <th>Dholi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <div class="add-row-wrap no-export">
+        <button class="add-row-btn" id="addRowBtn">+ Add Row</button>
+      </div>
+    </div>
+    <div class="scallop bottom"></div>
+  </div>
+
+  <div class="actions no-export">
+    <button class="btn btn-download" id="exportBtn">⬇ Download as Image</button>
+    <button class="btn btn-whatsapp" id="shareBtn">↗ Share on WhatsApp</button>
+  </div>
+  <div class="hint no-export">Tap a cell to type. Press and hold the Sr number to drag-reorder a row. Use the corner + to insert a row, and the corner ✕ to delete one.</div>
+</div>
+
+<script>
+  const tableBody = document.getElementById('tableBody');
+  const addRowBtn = document.getElementById('addRowBtn');
+  const eventDate = document.getElementById('eventDate');
+  const dateText = document.getElementById('dateText');
+  const captureCard = document.getElementById('captureCard');
+  const exportBtn = document.getElementById('exportBtn');
+  const shareBtn = document.getElementById('shareBtn');
+
+  function renumber(){
+    [...tableBody.children].forEach((tr,i)=>{
+      tr.querySelector('.idx-num').textContent = i+1;
+    });
+  }
+
+  function makeCell(placeholder, colType){
+    const td = document.createElement('td');
+    const edit = document.createElement('div');
+    edit.className = 'cell-edit';
+    edit.contentEditable = "true";
+    edit.dataset.placeholder = placeholder;
+    edit.dataset.col = colType;
+    td.appendChild(edit);
+    attachAutocomplete(edit, colType);
+    return td;
+  }
+
+  // ---- Name suggestions (learns from names already typed, saved across visits) ----
+  const SUGGEST_STORAGE_KEY = 'swamiShreeji_suggestions_v1';
+  const suggestionStore = { bhajan: new Set(), singer: new Set(), dholi: new Set() };
+  const suggestBox = document.createElement('div');
+  suggestBox.className = 'suggest-box no-export';
+  document.body.appendChild(suggestBox);
+
+  function loadSuggestionStore(){
+    try{
+      const raw = localStorage.getItem(SUGGEST_STORAGE_KEY);
+      if(!raw) return;
+      const parsed = JSON.parse(raw);
+      ['bhajan','singer','dholi'].forEach(col=>{
+        if(Array.isArray(parsed[col])) parsed[col].forEach(v => suggestionStore[col].add(v));
+      });
+    }catch(e){ /* storage unavailable — suggestions just won't persist */ }
+  }
+
+  function saveSuggestionStore(){
+    try{
+      const obj = {
+        bhajan: [...suggestionStore.bhajan],
+        singer: [...suggestionStore.singer],
+        dholi: [...suggestionStore.dholi]
+      };
+      localStorage.setItem(SUGGEST_STORAGE_KEY, JSON.stringify(obj));
+    }catch(e){ /* storage unavailable — ignore */ }
+  }
+
+  loadSuggestionStore();
+
+  function commitSuggestion(colType, value){
+    const v = (value || '').trim();
+    if(v && !suggestionStore[colType].has(v)){
+      suggestionStore[colType].add(v);
+      saveSuggestionStore();
+    }
+  }
+
+  function hideSuggestBox(){ suggestBox.style.display = 'none'; }
+
+  function showSuggestions(edit, colType){
+    const query = edit.textContent.trim().toLowerCase();
+    const all = [...suggestionStore[colType]];
+    let matches;
+    if(query === ''){
+      matches = all.slice(-6).reverse();
+    } else {
+      matches = all.filter(v => v.toLowerCase() !== query && v.toLowerCase().includes(query));
+    }
+    matches = matches.slice(0, 6);
+    if(matches.length === 0){ hideSuggestBox(); return; }
+
+    suggestBox.innerHTML = '';
+    matches.forEach(m=>{
+      const item = document.createElement('div');
+      item.className = 'suggest-item';
+      item.textContent = m;
+      item.addEventListener('mousedown', (e)=>{
+        e.preventDefault();
+        edit.textContent = m;
+        commitSuggestion(colType, m);
+        hideSuggestBox();
+      });
+      suggestBox.appendChild(item);
+    });
+
+    const rect = edit.getBoundingClientRect();
+    suggestBox.style.left = Math.round(rect.left) + 'px';
+    suggestBox.style.top = Math.round(rect.bottom + 4) + 'px';
+    suggestBox.style.minWidth = Math.round(rect.width) + 'px';
+    suggestBox.style.display = 'block';
+  }
+
+  function attachAutocomplete(edit, colType){
+    edit.addEventListener('focus', ()=> showSuggestions(edit, colType));
+    edit.addEventListener('input', ()=> showSuggestions(edit, colType));
+    edit.addEventListener('blur', ()=>{
+      commitSuggestion(colType, edit.textContent);
+      setTimeout(hideSuggestBox, 120);
+    });
+  }
+
+  function createRowElement(){
+    const tr = document.createElement('tr');
+
+    // Sr cell: doubles as the drag handle and carries the insert-above/insert-below corner buttons
+    const idxTd = document.createElement('td');
+    idxTd.className = 'idx';
+
+    const numSpan = document.createElement('span');
+    numSpan.className = 'idx-num';
+    idxTd.appendChild(numSpan);
+
+    const insTop = document.createElement('button');
+    insTop.className = 'corner-btn insert top no-export';
+    insTop.type = 'button';
+    insTop.innerHTML = '+';
+    insTop.title = 'Insert row above';
+    insTop.addEventListener('click', (e)=>{ e.stopPropagation(); insertRelative(tr, 'above'); });
+    idxTd.appendChild(insTop);
+
+    const insBottom = document.createElement('button');
+    insBottom.className = 'corner-btn insert bottom no-export';
+    insBottom.type = 'button';
+    insBottom.innerHTML = '+';
+    insBottom.title = 'Insert row below';
+    insBottom.addEventListener('click', (e)=>{ e.stopPropagation(); insertRelative(tr, 'below'); });
+    idxTd.appendChild(insBottom);
+
+    tr.appendChild(idxTd);
+    tr.appendChild(makeCell('Bhajan name', 'bhajan'));
+    tr.appendChild(makeCell('Singer name', 'singer'));
+
+    const dholiTd = makeCell('Dholi name', 'dholi');
+    dholiTd.classList.add('last-cell');
+    const delBtn = document.createElement('button');
+    delBtn.className = 'corner-btn remove no-export';
+    delBtn.type = 'button';
+    delBtn.innerHTML = '✕';
+    delBtn.title = 'Delete row';
+    delBtn.addEventListener('mousedown', (e)=> e.preventDefault()); // keep focus out of the editable div
+    delBtn.addEventListener('click', (e)=>{ e.stopPropagation(); tr.remove(); renumber(); saveTableState(); });
+    dholiTd.appendChild(delBtn);
+    tr.appendChild(dholiTd);
+
+    attachDragHandle(idxTd, tr);
+
+    tr.querySelectorAll('.cell-edit').forEach(edit=>{
+      edit.addEventListener('input', scheduleSaveTable);
+      edit.addEventListener('blur', saveTableState);
+    });
+
+    return tr;
+  }
+
+  function addRow(){
+    tableBody.appendChild(createRowElement());
+    renumber();
+  }
+
+  function insertRelative(tr, where){
+    const newTr = createRowElement();
+    if(where === 'above'){
+      tableBody.insertBefore(newTr, tr);
+    } else {
+      tableBody.insertBefore(newTr, tr.nextSibling);
+    }
+    renumber();
+    saveTableState();
+  }
+
+  // Press-and-hold on the Sr cell, then drag up/down to reorder the row
+  const LONG_PRESS_MS = 350;
+  const MOVE_CANCEL_PX = 10;
+
+  function attachDragHandle(handle, tr){
+    handle.addEventListener('pointerdown', (e)=>{
+      if(e.target.closest('.corner-btn')) return;
+      if(e.button !== undefined && e.button !== 0) return;
+
+      const startX = e.clientX, startY = e.clientY;
+      let started = false;
+
+      const timer = setTimeout(()=>{
+        started = true;
+        beginDrag(tr, handle);
+      }, LONG_PRESS_MS);
+
+      const preMove = (ev)=>{
+        if(Math.abs(ev.clientY - startY) > MOVE_CANCEL_PX || Math.abs(ev.clientX - startX) > MOVE_CANCEL_PX){
+          if(!started) clearTimeout(timer);
+          cleanup();
+        }
+      };
+      const preUp = ()=>{ clearTimeout(timer); cleanup(); };
+      const cleanup = ()=>{
+        document.removeEventListener('pointermove', preMove);
+        document.removeEventListener('pointerup', preUp);
+      };
+      document.addEventListener('pointermove', preMove);
+      document.addEventListener('pointerup', preUp);
+    });
+  }
+
+  function beginDrag(tr, handle){
+    tr.classList.add('dragging');
+
+    function onMove(ev){
+      const y = ev.clientY;
+      const rows = [...tableBody.children].filter(r => r !== tr);
+      let target = null;
+      for(const row of rows){
+        const rect = row.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if(y < mid){ target = row; break; }
+      }
+      if(target){
+        if(target.previousElementSibling !== tr) tableBody.insertBefore(tr, target);
+      } else if(tableBody.lastElementChild !== tr){
+        tableBody.appendChild(tr);
+      }
+      renumber();
+    }
+
+    function onUp(){
+      tr.classList.remove('dragging');
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
+      saveTableState();
+    }
+
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onUp);
+  }
+  // ---- Theme picker ----
+  const THEME_STORAGE_KEY = 'swamiShreeji_theme_v1';
+  const swatches = document.querySelectorAll('.swatch');
+  swatches.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.body.className = btn.dataset.theme;
+      swatches.forEach(s=> s.classList.remove('active'));
+      btn.classList.add('active');
+      try{ localStorage.setItem(THEME_STORAGE_KEY, btn.dataset.theme); }catch(e){}
+    });
+  });
+  try{
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if(savedTheme){
+      document.body.className = savedTheme;
+      swatches.forEach(s=> s.classList.toggle('active', s.dataset.theme === savedTheme));
+    }
+  }catch(e){}
+
+  addRowBtn.onclick = addRow;
+
+  // ---- Table auto-save (so the last list you typed survives closing/reloading the app) ----
+  const TABLE_STORAGE_KEY = 'swamiShreeji_tableData_v1';
+  let saveTimer = null;
+
+  function scheduleSaveTable(){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveTableState, 400);
+  }
+
+  function saveTableState(){
+    try{
+      const rows = [...tableBody.children].map(tr=>{
+        const edits = tr.querySelectorAll('.cell-edit');
+        return {
+          bhajan: edits[0] ? edits[0].textContent : '',
+          singer: edits[1] ? edits[1].textContent : '',
+          dholi: edits[2] ? edits[2].textContent : ''
+        };
+      });
+      localStorage.setItem(TABLE_STORAGE_KEY, JSON.stringify({ date: eventDate.value, rows }));
+    }catch(e){ /* storage unavailable — ignore */ }
+  }
+
+  function loadTableState(){
+    try{
+      const raw = localStorage.getItem(TABLE_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+
+  const savedTable = loadTableState();
+  if(savedTable && Array.isArray(savedTable.rows) && savedTable.rows.length){
+    savedTable.rows.forEach(r=>{
+      const tr = createRowElement();
+      tableBody.appendChild(tr);
+      const edits = tr.querySelectorAll('.cell-edit');
+      if(edits[0]) edits[0].textContent = r.bhajan || '';
+      if(edits[1]) edits[1].textContent = r.singer || '';
+      if(edits[2]) edits[2].textContent = r.dholi || '';
+    });
+    renumber();
+    if(savedTable.date) eventDate.value = savedTable.date;
+  } else {
+    for(let i=0;i<4;i++) addRow();
+  }
+
+  function formatDate(val){
+    if(!val) return '';
+    const [y,m,d] = val.split('-').map(Number);
+    const dt = new Date(y, m-1, d);
+    return dt.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric' });
+  }
+
+  function syncDateText(){
+    dateText.textContent = eventDate.value ? formatDate(eventDate.value) : '';
+  }
+  eventDate.addEventListener('input', ()=>{ syncDateText(); saveTableState(); });
+
+  // default to today, unless a saved date was already restored above
+  if(!eventDate.value){
+    const today = new Date();
+    eventDate.value = today.toISOString().slice(0,10);
+  }
+  syncDateText();
+
+  async function renderCanvas(){
+    const ivory = getComputedStyle(document.body).getPropertyValue('--ivory').trim() || '#FBF3E5';
+    // Always lay the card out at a fixed phone-width viewport before capturing,
+    // so the exported image keeps a consistent, mobile-friendly portrait shape
+    // no matter what device (phone or desktop) generated it.
+    const MOBILE_WIDTH = 480;
+    return html2canvas(captureCard, {
+      backgroundColor: ivory,
+      scale: 2,
+      useCORS: true,
+      windowWidth: MOBILE_WIDTH,
+      width: MOBILE_WIDTH,
+      onclone: (doc)=>{
+        doc.querySelectorAll('.no-export').forEach(el=> el.style.display='none');
+        const dt = doc.getElementById('dateText');
+        if(dt) dt.style.display = 'block';
+        const clonedCard = doc.getElementById('captureCard');
+        if(clonedCard){
+          clonedCard.style.width = MOBILE_WIDTH + 'px';
+          clonedCard.style.maxWidth = MOBILE_WIDTH + 'px';
+        }
+      }
+    });
+  }
+
+  exportBtn.onclick = async ()=>{
+    exportBtn.disabled = true;
+    const original = exportBtn.textContent;
+    exportBtn.textContent = 'Preparing…';
+    try{
+      const canvas = await renderCanvas();
+      const link = document.createElement('a');
+      link.download = 'swami-shreeji-bhajan-list.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } finally {
+      exportBtn.disabled = false;
+      exportBtn.textContent = original;
+    }
+  };
+
+  shareBtn.onclick = async ()=>{
+    shareBtn.disabled = true;
+    const original = shareBtn.textContent;
+    shareBtn.textContent = 'Preparing…';
+    try{
+      const canvas = await renderCanvas();
+      canvas.toBlob(async (blob)=>{
+        const file = new File([blob], 'swami-shreeji-bhajan-list.png', { type: 'image/png' });
+        if(navigator.canShare && navigator.canShare({ files:[file] })){
+          try{
+            await navigator.share({
+              files:[file]
+            });
+          }catch(e){ /* user cancelled share */ }
+        } else {
+          // fallback: download the image, then open WhatsApp so it can be attached manually
+          const link = document.createElement('a');
+          link.download = 'swami-shreeji-bhajan-list.png';
+          link.href = URL.createObjectURL(blob);
+          link.click();
+          alert('Image downloaded. Open WhatsApp and attach the downloaded image to share it.');
+          window.open('https://wa.me/', '_blank');
+        }
+        shareBtn.disabled = false;
+        shareBtn.textContent = original;
+      }, 'image/png');
+    } catch(e){
+      shareBtn.disabled = false;
+      shareBtn.textContent = original;
+    }
+  };
+</script>
+</body>
+</html>
